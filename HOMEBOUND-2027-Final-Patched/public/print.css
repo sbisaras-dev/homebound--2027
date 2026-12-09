@@ -1,0 +1,14 @@
+.print-itinerary{display:none}
+@page{size:A4;margin:15mm}
+@media print{
+ html,body{background:#fff!important;color:#000!important;color-scheme:light}
+ body:has(.print-itinerary)>:not(#content),body:has(.print-itinerary) #content>:not(.print-itinerary){display:none!important}
+ body:has(.print-itinerary) main#content{width:auto;margin:0;padding:0}
+ .print-itinerary{display:block;font:11pt/1.4 system-ui,sans-serif}
+ .print-itinerary header,.print-itinerary article{margin-block-end:3mm}
+ .print-itinerary h1{font:26pt Georgia,serif}
+ .print-itinerary h2{font-size:14pt;border-bottom:1px solid #bbb;margin-block:5mm 2mm;break-after:avoid}
+ .print-itinerary h3{font-size:11pt;break-after:avoid}
+ .print-itinerary p{orphans:2;widows:2;overflow-wrap:anywhere}
+ .print-itinerary article{break-inside:avoid}
+}
